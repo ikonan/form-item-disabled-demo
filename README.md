@@ -1,69 +1,49 @@
-# React + TypeScript + Vite
+# FormItemDisabled 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+用于包裹提交按钮， 表单验证不通过禁用提交按钮
 
-Currently, two official plugins are available:
+## 使用
+```tsx
+import { Button, Form, Input, InputNumber } from 'antd';
+import { FormItemDisabled } from './components/FormItemDisabled';
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+const App = () => (
+  <Form>
+    <Form.Item
+      label="Username"
+      name="username"
+      rules={[{ required: true, message: '用户名是必填项.' }]}
+    >
+      <Input />
+    </Form.Item>
 
-## Expanding the ESLint configuration
+    <Form.Item
+      label="age"
+      name="age"
+      rules={[{ required: true, message: '年龄是必填项.' }]}
+    >
+      <InputNumber />
+    </Form.Item>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    {/* 第一种使用方式, 会自动给按钮添加 disabled 属性 */}
+    {/* <FormItemDisabled>
+      <Button type="primary" htmlType="submit">
+        Submit
+      </Button>
+    </FormItemDisabled> */}
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    {/* 第二种使用方式, 需要手动传入 disabled 属性 */}
+    <FormItemDisabled>
+      {({ disabled }) => {
+        return (
+          <Button type="primary" htmlType="submit" disabled={disabled}>
+            Submit
+          </Button>
+        );
+      }}
+    </FormItemDisabled>
+  </Form>
+);
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+export default App;
 ```
